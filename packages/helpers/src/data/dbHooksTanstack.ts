@@ -391,7 +391,9 @@ export const useTrackableHandlers = () => {
     await dbT.trackable.update(id, (v) => (v.name = name));
   };
 
-  const createTrackable = async (data: Omit<DbTrackableInsert, "user_id" | "id">) => {
+  const createTrackable = async (
+    data: Pick<DbTrackableInsert, "name" | "type"> & Partial<Pick<DbTrackableInsert, "bucketing">>,
+  ) => {
     const id = uuidv4();
     await dbT.trackable.insert({
       ...data,

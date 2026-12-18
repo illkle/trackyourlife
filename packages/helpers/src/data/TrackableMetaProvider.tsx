@@ -11,7 +11,7 @@ export const TrackableMetaProvider = ({
   trackable,
   children,
 }: {
-  trackable: DbTrackableSelect;
+  trackable: ITrackableContext;
   children: ReactNode;
 }) => {
   return (
