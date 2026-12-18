@@ -4,7 +4,7 @@ import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanst
 
 import { LazyMotionProvider } from "~/components/Providers/lazyFramerMotionProvider";
 import { ThemeProvider } from "~/components/Providers/next-themes/themes";
-import appCss from "~/styles/app.css?url";
+import "~/styles/app.css";
 import { seo } from "~/utils/seo.js";
 
 const IS_STG = import.meta.env.VITE_ENABLE_DEVTOOLS === "true";
@@ -16,7 +16,6 @@ export const Route = createRootRouteWithContext<{
 }>()({
   head: () => ({
     links: [
-      { rel: "stylesheet", href: appCss },
       {
         rel: "apple-touch-icon",
         sizes: "180x180",
