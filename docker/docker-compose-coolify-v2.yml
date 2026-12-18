@@ -70,6 +70,7 @@ services:
     environment:
       NITRO_PORT: 80
       NODE_ENV: production
+      SOURCE_COMMIT: ${SOURCE_COMMIT:-}
       DATABASE_URL: ${DATABASE_URL}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
     healthcheck:

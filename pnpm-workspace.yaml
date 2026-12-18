@@ -46,10 +46,10 @@ catalogs:
     "@tanstack/react-db": 0.1.71
     "@tanstack/react-form": 1.28.0
     "@tanstack/react-query": 5.90.20
-    "@tanstack/react-router": 1.153.1
-    "@tanstack/react-router-devtools": 1.153.1
-    "@tanstack/react-router-ssr-query": 1.153.1
-    "@tanstack/react-start": 1.153.1
+    "@tanstack/react-router": 1.170.42
+    "@tanstack/react-router-devtools": 1.167.2
+    "@tanstack/react-router-ssr-query": 1.167.1
+    "@tanstack/react-start": 1.168.61
     "@tanstack/react-store": 0.8.0
 
 onlyBuiltDependencies:

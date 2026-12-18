@@ -21,7 +21,6 @@ const applyPsyncPassFromEnv = () => {
 const migrator = async () => {
   console.log("---", process.env.MIGRATE, dir);
   if (!process.env.MIGRATE) {
-    console.log(process.env);
     console.log("X: process.env.MIGRATE is not set, skipping migrations");
 
     const drizzleDir = fs.existsSync(dir);

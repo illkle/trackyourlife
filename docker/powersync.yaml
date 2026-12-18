@@ -19,7 +19,7 @@ storage:
 port: 80
 
 # Specify sync rules
-sync_rules:
+sync_config:
   content: |
     config:
       edition: 2
@@ -40,9 +40,3 @@ client_auth:
   jwks_uri: !env PS_AUTH_DOMAIN
   audience:
     - !env PS_VITE_DEPLOY_DOMAIN
-  telemetry:
-    disable_telemetry_sharing: false
-
-api:
-  tokens:
-    - HELLO1234

@@ -9,12 +9,11 @@ import {
   SyncEntry,
 } from "@tyl/db/server/powersync-apply";
 
-import { auth } from "~/auth/server";
-
 export const Route = createFileRoute("/api/powersync/syncbatch")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const { auth } = await import("~/auth/server");
         const u = await auth.api.getSession({ headers: request.headers });
         if (!u) {
           throw new Error("Unauthorized");

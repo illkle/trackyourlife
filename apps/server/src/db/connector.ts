@@ -10,14 +10,10 @@ export class Connector implements PowerSyncBackendConnector {
     if (error) {
       throw new Error("no auth");
     }
-    const jwtToken = data.token;
-    console.log("JWT TOKEN", jwtToken);
-    console.log("POWERSYNC DOMAIN", import.meta.env.VITE_POWERSYNC_DOMAIN);
 
     return {
       endpoint: import.meta.env.VITE_POWERSYNC_DOMAIN,
-      // Use a development token (see Authentication Setup https://docs.powersync.com/installation/authentication-setup/development-tokens) to get up and running quickly
-      token: jwtToken,
+      token: data.token,
     };
   }
 
@@ -37,8 +33,6 @@ export class Connector implements PowerSyncBackendConnector {
           id: op.id,
         }) satisfies SyncEntry,
     );
-
-    console.log("CALLING /api/powersync/syncbatch", mapped);
 
     const res = await fetch("/api/powersync/syncbatch", {
       method: "POST",

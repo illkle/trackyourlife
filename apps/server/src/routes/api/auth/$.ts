@@ -1,17 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { auth } from "~/auth/server";
+// Prerendering loads the route tree without runtime auth credentials.
+const handleAuth = async ({ request }: { request: Request }) => {
+  const { auth } = await import("~/auth/server");
+  return auth.handler(request);
+};
 
 export const Route = createFileRoute("/api/auth/$")({
   server: {
     handlers: {
-      GET: async ({ request }: { request: Request }) => {
-        console.log("GET /api/auth");
-        return auth.handler(request);
-      },
-      POST: async ({ request }: { request: Request }) => {
-        return auth.handler(request);
-      },
+      GET: handleAuth,
+      POST: handleAuth,
     },
   },
 });
